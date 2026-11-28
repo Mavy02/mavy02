@@ -2,192 +2,1916 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MAVY</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>MAVY — 8 Renkli Matbaa İş &amp; Ekipman Yönetimi</title>
   <style>
     :root {
-      --bg: #07111f;
-      --card: #0e1e36;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.18);
+      --bg-body: #090d16;
+      --bg-surface: #111827;
+      --bg-card: #162033;
+      --bg-card-alt: #1b2840;
+      --bg-input: #0c1322;
+      --border: #27354f;
+      --border-focus: #38bdf8;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #0ea5e9;
+      --accent-hover: #0284c7;
+      --accent-soft: rgba(14, 165, 233, 0.14);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      --nav-height: 68px;
     }
 
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
     body {
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #132c52 0%, var(--bg) 65%);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      padding-bottom: calc(var(--nav-height) + 28px);
     }
 
-    .app {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(14, 30, 54, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.94);
       backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
     }
 
-    .header {
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
       gap: 12px;
     }
 
-    .logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 18px;
-      color: #04101d;
-    }
-
-    .title {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .subtitle {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .badge {
-      font-size: 11px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-
-    .card {
-      background: rgba(7, 17, 31, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .card-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .card-text {
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    .input-row {
+    .brand-box {
       display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    input {
-      flex: 1;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: var(--accent);
-    }
-
-    button {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #04101d;
-      border: none;
-      border-radius: 12px;
-      padding: 0 16px;
-      font-weight: 700;
-      font-size: 14px;
+      align-items: center;
+      gap: 10px;
       cursor: pointer;
     }
 
-    .status {
-      margin-top: 12px;
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0284c7, #2563eb, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 2px 0 0 0;
+    }
+
+    .top-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
       font-size: 13px;
-      color: var(--accent);
-      min-height: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .nav-tab-btn.active-nav {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(14, 165, 233, 0.35);
+    }
+
+    .app-container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .error-banner {
+      display: none;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      color: #fecaca;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .error-banner.visible {
+      display: flex;
+    }
+
+    .error-banner-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active-view {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge-success {
+      background: var(--success-soft);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+
+    .badge-warn {
+      background: var(--warning-soft);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .app-header {
+        padding: 10px 12px;
+      }
+      .brand-logo {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+        border-radius: 9px;
+      }
+      .brand-title {
+        font-size: 16px;
+      }
+      .brand-sub {
+        font-size: 10px;
+      }
+      .app-container {
+        padding: 12px;
+      }
+      .card {
+        padding: 13px;
+        border-radius: 14px;
+        margin-bottom: 12px;
+      }
+      .kpi-strip {
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .kpi-box {
+        padding: 9px 6px;
+        text-align: center;
+      }
+      .kpi-label {
+        font-size: 9px;
+        letter-spacing: 0.1px;
+        white-space: nowrap;
+      }
+      .kpi-value {
+        font-size: 18px;
+      }
+      .card-header {
+        gap: 6px;
+        margin-bottom: 10px;
+        flex-wrap: nowrap;
+      }
+      .card-title {
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .form-control, .form-select, .form-textarea {
+        padding: 9px 10px;
+        font-size: 13px;
+      }
+      .empty-state {
+        padding: 20px 12px;
+        font-size: 13px;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .top-tabs {
+        display: none;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .form-control, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-control:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--border-focus);
+    }
+
+    .form-textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+      color: var(--text-main);
+      background: var(--bg-card-alt);
+    }
+
+    .btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: #7dd3fc;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 340px) {
+      .kpi-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .units-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .unit-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .unit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .unit-num {
+      font-weight: 800;
+      font-size: 13px;
+      color: #38bdf8;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-circle-preview {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+      background-color: #38bdf8;
+    }
+
+    .color-picker-native {
+      width: 38px;
+      height: 36px;
+      padding: 2px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .swatch-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease;
+    }
+
+    .swatch-dot:hover {
+      transform: scale(1.14);
+    }
+
+    .job-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .job-card:hover {
+      border-color: var(--accent);
+    }
+
+    .job-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .job-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 3px 0;
+      color: #ffffff;
+    }
+
+    .job-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .unit-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .unit-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .unit-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      flex-shrink: 0;
+    }
+
+    .equip-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .equip-main {
+      font-weight: 700;
+      font-size: 14px;
+      color: #ffffff;
+    }
+
+    .equip-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .photo-item {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      aspect-ratio: 4 / 3;
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-remove-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(12, 19, 34, 0.55);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: stretch;
+      justify-content: space-around;
+      z-index: 50;
+    }
+
+    .bottom-nav-btn {
+      flex: 1;
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 4px;
+    }
+
+    .bottom-nav-btn .nav-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .bottom-nav-btn.active-nav {
+      color: #38bdf8;
+      background: rgba(14, 165, 233, 0.08);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 8px 0;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0 0 16px 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: calc(var(--nav-height) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 120;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .detail-table th, .detail-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .detail-table th {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
     }
   </style>
 </head>
 <body>
-  <main class="app">
-    <header class="header">
-      <div class="brand">
-        <div class="logo">M</div>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-box" onclick="navigateTo('home')">
+        <div class="brand-logo">M</div>
         <div>
-          <div class="title">MAVY</div>
-          <div class="subtitle">Web ve Mobil Arayüz</div>
+          <h1 class="brand-title">MAVY</h1>
+          
         </div>
       </div>
-      <span class="badge">Aktif</span>
-    </header>
 
-    <section class="card">
-      <div class="card-title">Hoş geldin</div>
-      <p class="card-text">
-        MAVY arayüzü başarıyla yüklendi. Aşağıdaki alana bir not veya mesaj yazıp gönderebilirsin.
-      </p>
-      <div class="input-row">
-        <input id="noteInput" type="text" placeholder="Bir şey yaz..." />
-        <button id="saveBtn" type="button">Gönder</button>
+      <nav class="top-tabs" aria-label="Üst Menü">
+        <button type="button" class="nav-tab-btn active-nav" data-nav="home" onclick="navigateTo('home')">
+          <span>🏠</span><span>Ana Sayfa</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <div id="errorBanner" class="error-banner" role="alert">
+      <div>
+        <strong>Görünüm Uyarısı:</strong>
+        <span id="errorBannerText">Beklenmeyen bir durum oluştu.</span>
       </div>
-      <div id="statusMsg" class="status"></div>
+      <div class="error-banner-actions">
+        <button type="button" class="btn btn-sm btn-outline" onclick="navigateTo('home')">Ana Sayfa</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="clearErrorBanner()">Kapat</button>
+      </div>
+    </div>
+
+    <!-- ANA SAYFA / İŞ KAYITLARI -->
+    <section id="view-home" class="view-section active-view">
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-label">Kayıtlı İşler</div>
+          <div id="kpiJobsCount" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Aniloks Stok</div>
+          <div id="kpiAniloxCount" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Tessa Stok</div>
+          <div id="kpiTessaCount" class="kpi-value">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📋 İş Kayıtları</h2>
+
+        </div>
+
+        <div class="form-group" style="margin-bottom: 14px;">
+          <input
+            type="search"
+            id="jobSearchInput"
+            class="form-control"
+            placeholder="Müşteri, iş adı, Pantone veya not ara..."
+            oninput="renderJobsList()"
+          />
+        </div>
+
+        <div id="jobsListContainer"></div>
+      </div>
+    </section>
+
+    <!-- YENİ İŞ KAYDI -->
+    <section id="view-new-job" class="view-section">
+      <form id="jobForm" onsubmit="handleJobSubmit(event)">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📝 İş Bilgileri</h2>
+            <span class="badge">Yerel Kayıt (Offline)</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="jobCustomer">Müşteri Adı *</label>
+              <input type="text" id="jobCustomer" class="form-control" placeholder="Örn: Marmara Ambalaj" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="jobTitle">İş / Sipariş Adı *</label>
+              <input type="text" id="jobTitle" class="form-control" placeholder="Örn: 500gr Kavrulmuş Kahve Poşeti" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="jobCode">İş / Bobin Kodu</label>
+              <input type="text" id="jobCode" class="form-control" placeholder="Örn: IS-2026-084" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="jobSubstrate">Baskı Malzemesi (Substrat)</label>
+              <input type="text" id="jobSubstrate" class="form-control" placeholder="Örn: 12mic PET / 70mic PE" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📏 4 Noktalı Hat Tansiyonu (N)</h2>
+            <span class="badge badge-success">Çözgü Gerginliği</span>
+          </div>
+          <div class="grid-4">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="tensionUnwind">Çözgü (N)</label>
+              <input type="number" step="0.1" id="tensionUnwind" class="form-control" placeholder="Örn: 45" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="tensionInfeed">Giriş / Besleme (N)</label>
+              <input type="number" step="0.1" id="tensionInfeed" class="form-control" placeholder="Örn: 50" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="tensionOutfeed">Çıkış / Çekme (N)</label>
+              <input type="number" step="0.1" id="tensionOutfeed" class="form-control" placeholder="Örn: 52" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="tensionRewind">Sarma (N)</label>
+              <input type="number" step="0.1" id="tensionRewind" class="form-control" placeholder="Örn: 48" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🌡️ Tambur ve Tünel Isıları (°C)</h2>
+            <span class="badge badge-warn">Kurutma &amp; Isı</span>
+          </div>
+          <div class="grid-2">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="heatDrum">Tambur Isısı (°C)</label>
+              <input type="number" step="0.1" id="heatDrum" class="form-control" placeholder="Örn: 32" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="heatTunnel">Tünel Isısı (°C)</label>
+              <input type="number" step="0.1" id="heatTunnel" class="form-control" placeholder="Örn: 65" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🎨 8 Üniteli Yerleşim Planı</h2>
+            <button type="button" class="btn btn-outline btn-sm" onclick="navigateTo('equipment')">
+              + Ekipman Ekle
+            </button>
+          </div>
+          <p class="job-meta" style="margin-top: 0; margin-bottom: 12px;">
+            Pantone / renk bilgisini serbest girebilirsiniz. <strong>Aniloks</strong> ve <strong>Tessa</strong> seçimleri yalnızca Ekipman Deposu'nda kayıtlı listelerden yapılır. Kayıt sonrasında sadece dolu/kullanılan üniteler gösterilir.
+          </p>
+          <div id="unitsFormGrid" class="units-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📷 Fotoğraf &amp; Operatör Notları</h2>
+            <span class="badge">Kamera &amp; Galeri</span>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+            <label class="btn btn-outline btn-sm" for="cameraInput">
+              📸 Fotoğraf Çek
+            </label>
+            <input
+              type="file"
+              id="cameraInput"
+              accept="image/*"
+              capture="environment"
+              style="display: none;"
+              onchange="handleImageFiles(this.files)"
+            />
+
+            <label class="btn btn-outline btn-sm" for="galleryInput">
+              🖼️ Galeriden Seç
+            </label>
+            <input
+              type="file"
+              id="galleryInput"
+              accept="image/*"
+              multiple
+              style="display: none;"
+              onchange="handleImageFiles(this.files)"
+            />
+          </div>
+
+          <div id="newJobPhotosPreview" class="photo-grid"></div>
+
+          <div class="form-group" style="margin-top: 14px; margin-bottom: 0;">
+            <label class="form-label" for="jobNotes">Baskı / Operatör Notları</label>
+            <textarea id="jobNotes" class="form-control form-textarea" placeholder="Viskozite, klişe durumu, fire veya özel ayar notları..."></textarea>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline" onclick="resetJobForm()">Formu Temizle</button>
+          <button type="submit" class="btn btn-success">💾 İşi Kaydet</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- EKİPMAN DEPOSU (ANİLOKS & TESSA AYRI) -->
+    <section id="view-equipment" class="view-section">
+      <div class="grid-2">
+        <!-- ANİLOKS KAYIT & LİSTE -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🌀 Aniloks Deposu</h2>
+            <span id="aniloxBadgeCount" class="badge">0 Kayıt</span>
+          </div>
+
+          <form id="aniloxForm" onsubmit="handleAddAnilox(event)">
+            <div class="form-group">
+              <label class="form-label" for="aniloxCode">Aniloks Kodu / Adı *</label>
+              <input type="text" id="aniloxCode" class="form-control" placeholder="Örn: ANX-01" required />
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="aniloxLpi">Hat Yoğunluğu (LPI)</label>
+                <input type="text" id="aniloxLpi" class="form-control" placeholder="Örn: 800 LPI" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="aniloxBcm">Hacim (BCM / cm³)</label>
+                <input type="text" id="aniloxBcm" class="form-control" placeholder="Örn: 2.2 BCM" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              + Aniloks Kaydet
+            </button>
+          </form>
+
+          <hr style="border: 0; border-top: 1px solid var(--border); margin: 16px 0;" />
+          <div id="aniloxListContainer"></div>
+        </div>
+
+        <!-- TESSA KAYIT & LİSTE -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🎞️ Tessa Deposu</h2>
+            <span id="tessaBadgeCount" class="badge">0 Kayıt</span>
+          </div>
+
+          <form id="tessaForm" onsubmit="handleAddTessa(event)">
+            <div class="form-group">
+              <label class="form-label" for="tessaCode">Tessa / Bant Kodu *</label>
+              <input type="text" id="tessaCode" class="form-control" placeholder="Örn: Tesa 52315" required />
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="tessaThickness">Kalınlık (mm / μm)</label>
+                <input type="text" id="tessaThickness" class="form-control" placeholder="Örn: 0.50 mm" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tessaHardness">Sertlik / Tip</label>
+                <input type="text" id="tessaHardness" class="form-control" placeholder="Örn: Soft / Kırmızı" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              + Tessa Kaydet
+            </button>
+          </form>
+
+          <hr style="border: 0; border-top: 1px solid var(--border); margin: 16px 0;" />
+          <div id="tessaListContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- İŞ DETAY GÖRÜNÜMÜ -->
+    <section id="view-job-detail" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <button type="button" class="btn btn-outline btn-sm" onclick="navigateTo('home')">
+            ← İş Kayıtlarına Dön
+          </button>
+          <button type="button" id="detailDeleteBtn" class="btn btn-danger btn-sm">
+            🗑️ İşi Sil
+          </button>
+        </div>
+        <div id="jobDetailContent"></div>
+      </div>
     </section>
   </main>
 
-  <script>
-    const noteInput = document.getElementById("noteInput");
-    const saveBtn = document.getElementById("saveBtn");
-    const statusMsg = document.getElementById("statusMsg");
+  <!-- SABİT ALT GEZİNME ÇUBUĞU -->
+  <nav class="bottom-nav" aria-label="Alt Menü">
+    <button type="button" class="bottom-nav-btn active-nav" data-nav="home" onclick="navigateTo('home')">
+      <span class="nav-icon">🏠</span>
+      <span>Ana Sayfa</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-nav="new-job" onclick="navigateTo('new-job')">
+      <span class="nav-icon">➕</span>
+      <span>Yeni İş</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-nav="equipment" onclick="navigateTo('equipment')">
+      <span class="nav-icon">⚙️</span>
+      <span>Ekipman</span>
+    </button>
+  </nav>
 
-    saveBtn.addEventListener("click", () => {
-      const value = noteInput.value.trim();
-      if (!value) {
-        statusMsg.textContent = "Lütfen önce bir metin gir.";
+  <!-- ONAY MODALI -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle" class="modal-title">Onay Gerekiyor</h3>
+      <p id="modalDesc" class="modal-desc">Bu kaydı silmek istediğinize emin misiniz?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeConfirmModal()">İptal</button>
+        <button type="button" id="modalConfirmBtn" class="btn btn-danger btn-sm">Sil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BİLDİRİM TOAST -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEYS = {
+      jobs: "mavy_jobs_v1",
+      anilox: "mavy_anilox_v1",
+      tessa: "mavy_tessa_v1"
+    };
+
+    const COLOR_SWATCHES = [
+      { name: "Cyan", hex: "#00a8e8" },
+      { name: "Magenta", hex: "#e11d74" },
+      { name: "Yellow", hex: "#facc15" },
+      { name: "Black", hex: "#1e293b" },
+      { name: "White", hex: "#f8fafc" },
+      { name: "Pantone Red", hex: "#ef4444" },
+      { name: "Pantone Green", hex: "#10b981" },
+      { name: "Pantone Violet", hex: "#8b5cf6" }
+    ];
+
+    let appState = {
+      currentView: "home",
+      selectedJobId: null,
+      draftPhotos: [],
+      jobs: [],
+      aniloxList: [],
+      tessaList: [],
+      pendingConfirmCallback: null
+    };
+
+    function showErrorBanner(message) {
+      const banner = document.getElementById("errorBanner");
+      const textEl = document.getElementById("errorBannerText");
+      if (textEl) textEl.textContent = message || "Beklenmeyen bir hata oluştu.";
+      if (banner) banner.classList.add("visible");
+    }
+
+    function clearErrorBanner() {
+      const banner = document.getElementById("errorBanner");
+      if (banner) banner.classList.remove("visible");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toastBox");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window.__mavyToastTimer);
+      window.__mavyToastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function safeLoadArray(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        console.warn("Storage okuma hatası:", key, err);
+        return [];
+      }
+    }
+
+    function safeSaveArray(key, data) {
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+        return true;
+      } catch (err) {
+        console.error("Storage yazma hatası:", key, err);
+        showToast("Depolama alanı dolu veya erişilemiyor.");
+        return false;
+      }
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Sekme ve gezinme butonlarının aktif durumunu senkronize eder
+    function updateNavStyles(activeNav) {
+      const target = activeNav === "job-detail" ? "home" : activeNav;
+      const buttons = document.querySelectorAll("[data-nav]");
+      buttons.forEach((btn) => {
+        const btnNav = btn.getAttribute("data-nav");
+        if (btnNav === target) {
+          btn.classList.add("active-nav");
+        } else {
+          btn.classList.remove("active-nav");
+        }
+      });
+    }
+
+    function navigateTo(viewName, jobId = null) {
+      try {
+        const validViews = ["home", "new-job", "equipment", "job-detail"];
+        const nextView = validViews.includes(viewName) ? viewName : "home";
+
+        if (nextView === "job-detail") {
+          appState.selectedJobId = jobId;
+          renderJobDetail(jobId);
+        } else if (nextView === "new-job") {
+          populateUnitEquipmentDropdowns();
+        } else if (nextView === "equipment") {
+          renderEquipmentLists();
+        } else if (nextView === "home") {
+          renderJobsList();
+          updateKpis();
+        }
+
+        document.querySelectorAll(".view-section").forEach((sec) => {
+          sec.classList.remove("active-view");
+        });
+
+        const targetEl = document.getElementById("view-" + nextView);
+        if (targetEl) {
+          targetEl.classList.add("active-view");
+        }
+
+        appState.currentView = nextView;
+        updateNavStyles(nextView);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error("Sekme geçiş hatası:", err);
+        showErrorBanner("Sekme geçişinde hata oluştu: " + (err && err.message ? err.message : String(err)));
+        const homeSection = document.getElementById("view-home");
+        if (homeSection) {
+          document.querySelectorAll(".view-section").forEach((s) => s.classList.remove("active-view"));
+          homeSection.classList.add("active-view");
+          updateNavStyles("home");
+        }
+      }
+    }
+
+    function openConfirmModal(title, desc, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = desc;
+      appState.pendingConfirmCallback = onConfirm;
+      document.getElementById("confirmModal").classList.add("open");
+    }
+
+    function closeConfirmModal() {
+      appState.pendingConfirmCallback = null;
+      document.getElementById("confirmModal").classList.remove("open");
+    }
+
+    document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+      const fn = appState.pendingConfirmCallback;
+      closeConfirmModal();
+      if (typeof fn === "function") {
+        fn();
+      }
+    });
+
+    function buildUnitsForm() {
+      const grid = document.getElementById("unitsFormGrid");
+      if (!grid) return;
+
+      let html = "";
+      for (let i = 1; i <= 8; i++) {
+        const swatchesHtml = COLOR_SWATCHES.map(
+          (sw) =>
+            `<button type="button" class="swatch-dot" title="${escapeHtml(sw.name)}" style="background:${sw.hex};" onclick="selectUnitSwatch(${i}, '${sw.hex}')"></button>`
+        ).join("");
+
+        html += `
+          <div class="unit-box" data-unit-index="${i}">
+            <div class="unit-header">
+              <span class="unit-num">ÜNİTE ${i}</span>
+              <button type="button" class="btn btn-outline btn-sm" style="padding: 3px 8px; font-size: 11px;" onclick="clearUnit(${i})">Temizle</button>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="unitColorText_${i}">Pantone / Mürekkep Rengi</label>
+              <div class="color-row">
+                <span id="unitCircle_${i}" class="color-circle-preview" style="background:#00a8e8;"></span>
+                <input type="text" id="unitColorText_${i}" class="form-control" placeholder="Örn: Pantone 185 C veya Cyan" oninput="syncUnitColor(${i}, this.value)" />
+                <input type="color" id="unitColorPicker_${i}" class="color-picker-native" value="#00a8e8" title="Renk seç" onchange="syncUnitColor(${i}, this.value, true)" />
+              </div>
+              <div class="swatches">${swatchesHtml}</div>
+            </div>
+
+            <div class="grid-2" style="gap: 8px; margin-bottom: 0;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="unitAnilox_${i}">Aniloks (Kayıtlı)</label>
+                <select id="unitAnilox_${i}" class="form-select unit-anilox-select">
+                  <option value="">-- Seçiniz --</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="unitTessa_${i}">Tessa (Kayıtlı)</label>
+                <select id="unitTessa_${i}" class="form-select unit-tessa-select">
+                  <option value="">-- Seçiniz --</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      grid.innerHTML = html;
+      populateUnitEquipmentDropdowns();
+    }
+
+    function syncUnitColor(unitIdx, val, fromPicker = false) {
+      const circle = document.getElementById(`unitCircle_${unitIdx}`);
+      const picker = document.getElementById(`unitColorPicker_${unitIdx}`);
+      const textInput = document.getElementById(`unitColorText_${unitIdx}`);
+      if (!circle) return;
+
+      const trimmed = (val || "").trim();
+      if (fromPicker && textInput && !trimmed) {
+        textInput.value = val;
+      }
+
+      if (/^#[0-9a-fA-F]{6}$/.test(trimmed)) {
+        circle.style.backgroundColor = trimmed;
+        if (picker) picker.value = trimmed;
+      } else if (trimmed.length > 0) {
+        circle.style.backgroundColor = picker ? picker.value : "#38bdf8";
+      } else {
+        circle.style.backgroundColor = "#38bdf8";
+      }
+    }
+
+    function selectUnitSwatch(unitIdx, hex) {
+      const picker = document.getElementById(`unitColorPicker_${unitIdx}`);
+      const circle = document.getElementById(`unitCircle_${unitIdx}`);
+      if (picker) picker.value = hex;
+      if (circle) circle.style.backgroundColor = hex;
+      showToast(`Ünite ${unitIdx} renk göstergesi güncellendi`);
+    }
+
+    function clearUnit(unitIdx) {
+      const colorText = document.getElementById(`unitColorText_${unitIdx}`);
+      const colorPicker = document.getElementById(`unitColorPicker_${unitIdx}`);
+      const circle = document.getElementById(`unitCircle_${unitIdx}`);
+      const aniloxSel = document.getElementById(`unitAnilox_${unitIdx}`);
+      const tessaSel = document.getElementById(`unitTessa_${unitIdx}`);
+
+      if (colorText) colorText.value = "";
+      if (colorPicker) colorPicker.value = "#00a8e8";
+      if (circle) circle.style.backgroundColor = "#38bdf8";
+      if (aniloxSel) aniloxSel.value = "";
+      if (tessaSel) tessaSel.value = "";
+    }
+
+    function populateUnitEquipmentDropdowns() {
+      const aniloxSelects = document.querySelectorAll(".unit-anilox-select");
+      const tessaSelects = document.querySelectorAll(".unit-tessa-select");
+
+      aniloxSelects.forEach((sel) => {
+        const currentVal = sel.value;
+        let opts = '<option value="">-- Aniloks Seç --</option>';
+        appState.aniloxList.forEach((item) => {
+          const label = [item.code, item.lpi, item.bcm].filter(Boolean).join(" • ");
+          opts += `<option value="${escapeHtml(item.id)}">${escapeHtml(label)}</option>`;
+        });
+        sel.innerHTML = opts;
+        if (currentVal && appState.aniloxList.some((x) => x.id === currentVal)) {
+          sel.value = currentVal;
+        }
+      });
+
+      tessaSelects.forEach((sel) => {
+        const currentVal = sel.value;
+        let opts = '<option value="">-- Tessa Seç --</option>';
+        appState.tessaList.forEach((item) => {
+          const label = [item.code, item.thickness, item.hardness].filter(Boolean).join(" • ");
+          opts += `<option value="${escapeHtml(item.id)}">${escapeHtml(label)}</option>`;
+        });
+        sel.innerHTML = opts;
+        if (currentVal && appState.tessaList.some((x) => x.id === currentVal)) {
+          sel.value = currentVal;
+        }
+      });
+    }
+
+    function handleAddAnilox(event) {
+      event.preventDefault();
+      const code = document.getElementById("aniloxCode").value.trim();
+      const lpi = document.getElementById("aniloxLpi").value.trim();
+      const bcm = document.getElementById("aniloxBcm").value.trim();
+
+      if (!code) {
+        showToast("Lütfen Aniloks kodu girin.");
         return;
       }
-      statusMsg.textContent = "Kaydedildi: " + value;
-      noteInput.value = "";
+
+      const newItem = {
+        id: "anx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        code,
+        lpi,
+        bcm
+      };
+
+      appState.aniloxList.unshift(newItem);
+      safeSaveArray(STORAGE_KEYS.anilox, appState.aniloxList);
+      document.getElementById("aniloxForm").reset();
+      renderEquipmentLists();
+      populateUnitEquipmentDropdowns();
+      updateKpis();
+      showToast("Aniloks kaydedildi.");
+    }
+
+    function handleAddTessa(event) {
+      event.preventDefault();
+      const code = document.getElementById("tessaCode").value.trim();
+      const thickness = document.getElementById("tessaThickness").value.trim();
+      const hardness = document.getElementById("tessaHardness").value.trim();
+
+      if (!code) {
+        showToast("Lütfen Tessa / Bant kodu girin.");
+        return;
+      }
+
+      const newItem = {
+        id: "tsa_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        code,
+        thickness,
+        hardness
+      };
+
+      appState.tessaList.unshift(newItem);
+      safeSaveArray(STORAGE_KEYS.tessa, appState.tessaList);
+      document.getElementById("tessaForm").reset();
+      renderEquipmentLists();
+      populateUnitEquipmentDropdowns();
+      updateKpis();
+      showToast("Tessa kaydedildi.");
+    }
+
+    function requestDeleteAnilox(id) {
+      const item = appState.aniloxList.find((x) => x.id === id);
+      const label = item ? item.code : "Aniloks";
+      openConfirmModal(
+        "Aniloks Silinsin mi?",
+        `"${label}" kaydı kalıcı olarak silinecek.`,
+        () => {
+          appState.aniloxList = appState.aniloxList.filter((x) => x.id !== id);
+          safeSaveArray(STORAGE_KEYS.anilox, appState.aniloxList);
+          renderEquipmentLists();
+          populateUnitEquipmentDropdowns();
+          updateKpis();
+          showToast("Aniloks silindi.");
+        }
+      );
+    }
+
+    function requestDeleteTessa(id) {
+      const item = appState.tessaList.find((x) => x.id === id);
+      const label = item ? item.code : "Tessa";
+      openConfirmModal(
+        "Tessa Silinsin mi?",
+        `"${label}" kaydı kalıcı olarak silinecek.`,
+        () => {
+          appState.tessaList = appState.tessaList.filter((x) => x.id !== id);
+          safeSaveArray(STORAGE_KEYS.tessa, appState.tessaList);
+          renderEquipmentLists();
+          populateUnitEquipmentDropdowns();
+          updateKpis();
+          showToast("Tessa silindi.");
+        }
+      );
+    }
+
+    function renderEquipmentLists() {
+      const aniloxContainer = document.getElementById("aniloxListContainer");
+      const tessaContainer = document.getElementById("tessaListContainer");
+      const aniloxBadge = document.getElementById("aniloxBadgeCount");
+      const tessaBadge = document.getElementById("tessaBadgeCount");
+
+      if (aniloxBadge) aniloxBadge.textContent = `${appState.aniloxList.length} Kayıt`;
+      if (tessaBadge) tessaBadge.textContent = `${appState.tessaList.length} Kayıt`;
+
+      if (aniloxContainer) {
+        if (!appState.aniloxList.length) {
+          aniloxContainer.innerHTML = `<div class="empty-state">Henüz kayıtlı Aniloks yok.<br/>Yukarıdaki formdan Aniloks ekleyebilirsiniz.</div>`;
+        } else {
+          aniloxContainer.innerHTML = appState.aniloxList
+            .map((item) => {
+              const details = [item.lpi, item.bcm].filter(Boolean).join(" • ") || "Ek detay girilmedi";
+              return `
+                <div class="equip-list-item">
+                  <div>
+                    <div class="equip-main">${escapeHtml(item.code)}</div>
+                    <div class="equip-sub">${escapeHtml(details)}</div>
+                  </div>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="requestDeleteAnilox('${escapeHtml(item.id)}')">Sil</button>
+                </div>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      if (tessaContainer) {
+        if (!appState.tessaList.length) {
+          tessaContainer.innerHTML = `<div class="empty-state">Henüz kayıtlı Tessa yok.<br/>Yukarıdaki formdan Tessa ekleyebilirsiniz.</div>`;
+        } else {
+          tessaContainer.innerHTML = appState.tessaList
+            .map((item) => {
+              const details = [item.thickness, item.hardness].filter(Boolean).join(" • ") || "Ek detay girilmedi";
+              return `
+                <div class="equip-list-item">
+                  <div>
+                    <div class="equip-main">${escapeHtml(item.code)}</div>
+                    <div class="equip-sub">${escapeHtml(details)}</div>
+                  </div>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="requestDeleteTessa('${escapeHtml(item.id)}')">Sil</button>
+                </div>
+              `;
+            })
+            .join("");
+        }
+      }
+    }
+
+    function handleImageFiles(fileList) {
+      if (!fileList || !fileList.length) return;
+      Array.from(fileList).forEach((file) => {
+        if (!file.type.startsWith("image/")) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const compressed = canvas.toDataURL("image/jpeg", 0.72);
+            appState.draftPhotos.push(compressed);
+            renderDraftPhotos();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderDraftPhotos() {
+      const container = document.getElementById("newJobPhotosPreview");
+      if (!container) return;
+      if (!appState.draftPhotos.length) {
+        container.innerHTML = "";
+        return;
+      }
+      container.innerHTML = appState.draftPhotos
+        .map(
+          (src, idx) => `
+            <div class="photo-item">
+              <img src="${src}" alt="İş fotoğrafı ${idx + 1}" />
+              <button type="button" class="photo-remove-btn" onclick="removeDraftPhoto(${idx})" title="Kaldır">×</button>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function removeDraftPhoto(index) {
+      appState.draftPhotos.splice(index, 1);
+      renderDraftPhotos();
+    }
+
+    function resetJobForm() {
+      const form = document.getElementById("jobForm");
+      if (form) form.reset();
+      for (let i = 1; i <= 8; i++) {
+        clearUnit(i);
+      }
+      appState.draftPhotos = [];
+      renderDraftPhotos();
+    }
+
+    function isUnitUsed(unit) {
+      return Boolean(
+        (unit.colorText && unit.colorText.trim()) ||
+        (unit.aniloxId && unit.aniloxId.trim()) ||
+        (unit.tessaId && unit.tessaId.trim())
+      );
+    }
+
+    function getAniloxLabelById(id) {
+      if (!id) return "";
+      const found = appState.aniloxList.find((x) => x.id === id);
+      if (!found) return "Kayıtlı Aniloks";
+      return [found.code, found.lpi, found.bcm].filter(Boolean).join(" • ");
+    }
+
+    function getTessaLabelById(id) {
+      if (!id) return "";
+      const found = appState.tessaList.find((x) => x.id === id);
+      if (!found) return "Kayıtlı Tessa";
+      return [found.code, found.thickness, found.hardness].filter(Boolean).join(" • ");
+    }
+
+    function handleJobSubmit(event) {
+      event.preventDefault();
+
+      const customer = document.getElementById("jobCustomer").value.trim();
+      const title = document.getElementById("jobTitle").value.trim();
+      const code = document.getElementById("jobCode").value.trim();
+      const substrate = document.getElementById("jobSubstrate").value.trim();
+
+      if (!customer || !title) {
+        showToast("Müşteri adı ve iş adı zorunludur.");
+        return;
+      }
+
+      const tension = {
+        unwind: document.getElementById("tensionUnwind").value.trim(),
+        infeed: document.getElementById("tensionInfeed").value.trim(),
+        outfeed: document.getElementById("tensionOutfeed").value.trim(),
+        rewind: document.getElementById("tensionRewind").value.trim()
+      };
+
+      const heat = {
+        drum: document.getElementById("heatDrum").value.trim(),
+        tunnel: document.getElementById("heatTunnel").value.trim()
+      };
+
+      const units = [];
+      for (let i = 1; i <= 8; i++) {
+        const colorText = (document.getElementById(`unitColorText_${i}`)?.value || "").trim();
+        const pickerHex = document.getElementById(`unitColorPicker_${i}`)?.value || "#00a8e8";
+        const colorHex = /^#[0-9a-fA-F]{6}$/.test(colorText) ? colorText : pickerHex;
+        const aniloxId = document.getElementById(`unitAnilox_${i}`)?.value || "";
+        const tessaId = document.getElementById(`unitTessa_${i}`)?.value || "";
+
+        units.push({
+          unitNumber: i,
+          colorText,
+          colorHex,
+          aniloxId,
+          tessaId
+        });
+      }
+
+      const newJob = {
+        id: "job_" + Date.now(),
+        createdAt: new Date().toISOString(),
+        customer,
+        title,
+        code,
+        substrate,
+        tension,
+        heat,
+        units,
+        photos: [...appState.draftPhotos],
+        notes: document.getElementById("jobNotes").value.trim()
+      };
+
+      appState.jobs.unshift(newJob);
+      if (safeSaveArray(STORAGE_KEYS.jobs, appState.jobs)) {
+        resetJobForm();
+        updateKpis();
+        renderJobsList();
+        showToast("İş kaydı oluşturuldu.");
+        navigateTo("home");
+      }
+    }
+
+    function updateKpis() {
+      const kpiJobs = document.getElementById("kpiJobsCount");
+      const kpiAnx = document.getElementById("kpiAniloxCount");
+      const kpiTsa = document.getElementById("kpiTessaCount");
+
+      if (kpiJobs) kpiJobs.textContent = String(appState.jobs.length);
+      if (kpiAnx) kpiAnx.textContent = String(appState.aniloxList.length);
+      if (kpiTsa) kpiTsa.textContent = String(appState.tessaList.length);
+    }
+
+    function renderJobsList() {
+      const container = document.getElementById("jobsListContainer");
+      if (!container) return;
+
+      const query = (document.getElementById("jobSearchInput")?.value || "").trim().toLowerCase();
+
+      const filtered = appState.jobs.filter((job) => {
+        if (!query) return true;
+        const haystack = [
+          job.customer,
+          job.title,
+          job.code,
+          job.substrate,
+          job.notes,
+          ...(job.units || []).map((u) => `${u.colorText} ${getAniloxLabelById(u.aniloxId)} ${getTessaLabelById(u.tessaId)}`)
+        ]
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(query);
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            ${
+              appState.jobs.length === 0
+                ? 'Henüz iş kaydı bulunmuyor.<br/>Yeni kayıt oluşturmak için <strong>"+ Yeni İş Kaydı"</strong> butonuna tıklayın.'
+                : "Arama kriterine uygun iş kaydı bulunamadı."
+            }
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((job) => {
+          const usedUnits = (job.units || []).filter(isUnitUsed);
+          const chipsHtml = usedUnits.length
+            ? usedUnits
+                .map((u) => {
+                  const labelText = u.colorText || `Ünite ${u.unitNumber}`;
+                  return `
+                    <span class="unit-chip">
+                      <span class="unit-dot" style="background:${escapeHtml(u.colorHex || "#38bdf8")};"></span>
+                      <span>Ü${u.unitNumber}: ${escapeHtml(labelText)}</span>
+                    </span>
+                  `;
+                })
+                .join("")
+            : `<span class="job-meta">Aktif ünite girilmedi</span>`;
+
+          const dateStr = job.createdAt ? new Date(job.createdAt).toLocaleString("tr-TR") : "";
+          const heatSummary = [];
+          if (job.heat?.drum) heatSummary.push(`Tambur: ${job.heat.drum}°C`);
+          if (job.heat?.tunnel) heatSummary.push(`Tünel: ${job.heat.tunnel}°C`);
+
+          return `
+            <article class="job-card" onclick="navigateTo('job-detail', '${escapeHtml(job.id)}')" style="cursor:pointer;">
+              <div class="job-card-top">
+                <div>
+                  <h3 class="job-title">${escapeHtml(job.title)}</h3>
+                  <div class="job-meta">
+                    <strong>${escapeHtml(job.customer)}</strong>
+                    ${job.code ? ` • Kod: ${escapeHtml(job.code)}` : ""}
+                    ${job.substrate ? ` • ${escapeHtml(job.substrate)}` : ""}
+                  </div>
+                </div>
+                <span class="badge">${usedUnits.length} Ünite</span>
+              </div>
+
+              <div class="unit-chips">${chipsHtml}</div>
+
+              <div class="job-meta" style="margin-top: 10px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                <span>${heatSummary.length ? heatSummary.join(" | ") : "Isı bilgisi girilmedi"}</span>
+                <span>${escapeHtml(dateStr)}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderJobDetail(jobId) {
+      const container = document.getElementById("jobDetailContent");
+      const deleteBtn = document.getElementById("detailDeleteBtn");
+      if (!container) return;
+
+      const job = appState.jobs.find((j) => j.id === jobId);
+      if (!job) {
+        container.innerHTML = `<div class="empty-state">İş kaydı bulunamadı.</div>`;
+        if (deleteBtn) deleteBtn.onclick = null;
+        return;
+      }
+
+      if (deleteBtn) {
+        deleteBtn.onclick = () => {
+          openConfirmModal(
+            "İş Kaydı Silinsin mi?",
+            `"${job.title}" iş kaydı ve ekli fotoğrafları silinecek.`,
+            () => {
+              appState.jobs = appState.jobs.filter((j) => j.id !== job.id);
+              safeSaveArray(STORAGE_KEYS.jobs, appState.jobs);
+              updateKpis();
+              renderJobsList();
+              showToast("İş kaydı silindi.");
+              navigateTo("home");
+            }
+          );
+        };
+      }
+
+      // Yalnızca kullanılan üniteler gösterilir
+      const usedUnits = (job.units || []).filter(isUnitUsed);
+      const unitsRowsHtml = usedUnits.length
+        ? usedUnits
+            .map((u) => {
+              const aniloxText = getAniloxLabelById(u.aniloxId) || "-";
+              const tessaText = getTessaLabelById(u.tessaId) || "-";
+              return `
+                <tr>
+                  <td><strong>Ünite ${u.unitNumber}</strong></td>
+                  <td>
+                    <span style="display:inline-flex;align-items:center;gap:6px;">
+                      <span class="unit-dot" style="background:${escapeHtml(u.colorHex || "#38bdf8")};"></span>
+                      <span>${escapeHtml(u.colorText || "Renk")}</span>
+                    </span>
+                  </td>
+                  <td>${escapeHtml(aniloxText)}</td>
+                  <td>${escapeHtml(tessaText)}</td>
+                </tr>
+              `;
+            })
+            .join("")
+        : `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Bu işte kullanılan ünite bilgisi bulunmuyor.</td></tr>`;
+
+      const photosHtml =
+        job.photos && job.photos.length
+          ? `<div class="photo-grid">${job.photos
+              .map((src, idx) => `<div class="photo-item"><img src="${src}" alt="Kayıt fotoğrafı ${idx + 1}" /></div>`)
+              .join("")}</div>`
+          : `<p class="job-meta" style="margin:0;">Fotoğraf eklenmemiş.</p>`;
+
+      container.innerHTML = `
+        <h2 style="margin: 0 0 4px 0; font-size: 20px;">${escapeHtml(job.title)}</h2>
+        <p class="job-meta" style="margin: 0 0 14px 0;">
+          Müşteri: <strong>${escapeHtml(job.customer)}</strong>
+          ${job.code ? ` • İş Kodu: <strong>${escapeHtml(job.code)}</strong>` : ""}
+          ${job.substrate ? ` • Malzeme: <strong>${escapeHtml(job.substrate)}</strong>` : ""}
+        </p>
+
+        <h3 class="form-label">4 Noktalı Hat Tansiyonu (N)</h3>
+        <div class="grid-4" style="margin-bottom: 14px;">
+          <div class="kpi-box"><div class="kpi-label">Çözgü</div><div class="kpi-value" style="font-size:17px;">${escapeHtml(job.tension?.unwind || "-")} N</div></div>
+          <div class="kpi-box"><div class="kpi-label">Giriş</div><div class="kpi-value" style="font-size:17px;">${escapeHtml(job.tension?.infeed || "-")} N</div></div>
+          <div class="kpi-box"><div class="kpi-label">Çıkış</div><div class="kpi-value" style="font-size:17px;">${escapeHtml(job.tension?.outfeed || "-")} N</div></div>
+          <div class="kpi-box"><div class="kpi-label">Sarma</div><div class="kpi-value" style="font-size:17px;">${escapeHtml(job.tension?.rewind || "-")} N</div></div>
+        </div>
+
+        <h3 class="form-label">Tambur ve Tünel Isıları (°C)</h3>
+        <div class="grid-2" style="margin-bottom: 16px;">
+          <div class="kpi-box"><div class="kpi-label">Tambur Isısı</div><div class="kpi-value" style="font-size:17px;">${escapeHtml(job.heat?.drum || "-")} °C</div></div>
+          <div class="kpi-box"><div class="kpi-label">Tünel Isısı</div><div class="kpi-value" style="font-size:17px;">${escapeHtml(job.heat?.tunnel || "-")} °C</div></div>
+        </div>
+
+        <h3 class="form-label">Kullanılan Üniteler (${usedUnits.length})</h3>
+        <div style="overflow-x: auto; margin-bottom: 16px;">
+          <table class="detail-table">
+            <thead>
+              <tr>
+                <th>Ünite</th>
+                <th>Pantone / Renk</th>
+                <th>Aniloks</th>
+                <th>Tessa</th>
+              </tr>
+            </thead>
+            <tbody>${unitsRowsHtml}</tbody>
+          </table>
+        </div>
+
+        <h3 class="form-label">Notlar</h3>
+        <p style="background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; margin: 0 0 16px 0; font-size: 14px;">
+          ${escapeHtml(job.notes || "Not eklenmemiş.")}
+        </p>
+
+        <h3 class="form-label">Fotoğraflar</h3>
+        ${photosHtml}
+      `;
+    }
+
+    window.addEventListener("error", (event) => {
+      const msg = event && event.message ? event.message : "Beklenmeyen sayfa hatası";
+      showErrorBanner(msg);
     });
+
+    window.addEventListener("unhandledrejection", (event) => {
+      const reason = event && event.reason ? (event.reason.message || String(event.reason)) : "Asenkron işlem hatası";
+      showErrorBanner(reason);
+    });
+
+    (function initMavyApp() {
+      try {
+        appState.jobs = safeLoadArray(STORAGE_KEYS.jobs);
+        appState.aniloxList = safeLoadArray(STORAGE_KEYS.anilox);
+        appState.tessaList = safeLoadArray(STORAGE_KEYS.tessa);
+
+        buildUnitsForm();
+        renderEquipmentLists();
+        renderJobsList();
+        updateKpis();
+        updateNavStyles("home");
+      } catch (err) {
+        console.error("Başlatma hatası:", err);
+        showErrorBanner("Uygulama başlatılırken hata oluştu: " + (err && err.message ? err.message : String(err)));
+      }
+    })();
   </script>
 </body>
 </html>
