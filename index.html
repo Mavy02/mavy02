@@ -127,3 +127,67 @@
 
     input:focus {
       border-color: var(--accent);
+    }
+
+    button {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04101d;
+      border: none;
+      border-radius: 12px;
+      padding: 0 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--accent);
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <div class="title">MAVY</div>
+          <div class="subtitle">Web ve Mobil Arayüz</div>
+        </div>
+      </div>
+      <span class="badge">Aktif</span>
+    </header>
+
+    <section class="card">
+      <div class="card-title">Hoş geldin</div>
+      <p class="card-text">
+        MAVY arayüzü başarıyla yüklendi. Aşağıdaki alana bir not veya mesaj yazıp gönderebilirsin.
+      </p>
+      <div class="input-row">
+        <input id="noteInput" type="text" placeholder="Bir şey yaz..." />
+        <button id="saveBtn" type="button">Gönder</button>
+      </div>
+      <div id="statusMsg" class="status"></div>
+    </section>
+  </main>
+
+  <script>
+    const noteInput = document.getElementById("noteInput");
+    const saveBtn = document.getElementById("saveBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    saveBtn.addEventListener("click", () => {
+      const value = noteInput.value.trim();
+      if (!value) {
+        statusMsg.textContent = "Lütfen önce bir metin gir.";
+        return;
+      }
+      statusMsg.textContent = "Kaydedildi: " + value;
+      noteInput.value = "";
+    });
+  </script>
+</body>
+</html>
